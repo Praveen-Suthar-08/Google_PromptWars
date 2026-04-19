@@ -1,0 +1,6 @@
+{
+  "name": "VenueFlow",
+  "description": "A smart stadium companion PWA that improves the physical event experience for large-scale sporting venue attendees.",
+  "requestFramePermissions": ["geolocation", "camera", "microphone"],
+  "majorCapabilities": []
+}

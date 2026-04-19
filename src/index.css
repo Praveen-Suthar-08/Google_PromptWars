@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@1,400;1,700&family=Space+Grotesk:wght@300;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  :root {
+    --brand-primary: #00C853;
+    --brand-secondary: #06b6d4;
+    --bg-dark: #09090b;
+  }
+
+  body {
+    @apply bg-[#030303] text-zinc-100 selection:bg-[#00C853]/30;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .grid-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-zinc-900/60 backdrop-blur-2xl border border-white/10 shadow-2xl ring-1 ring-white/5;
+  }
+
+  .hero-text {
+    @apply text-4xl font-black tracking-tighter uppercase italic text-white;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+}
+
+/* Smooth transitions for interactive elements */
+button, a, .interactive {
+  @apply transition-all duration-200 ease-out;
+}
+
+/* Animation for the SOS button */
+@keyframes sos-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+
+.animate-sos {
+  animation: sos-pulse 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(200%) skewX(-12deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes tactical-pulse {
+  0% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.4); }
+  70% { transform: scale(1.4); opacity: 0; box-shadow: 0 0 0 10px rgba(0, 200, 83, 0); }
+  100% { transform: scale(1); opacity: 0; box-shadow: 0 0 0 0 rgba(0, 200, 83, 0); }
+}
+
+@keyframes alert-pulse {
+  0% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { transform: scale(1.6); opacity: 0; box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+  100% { transform: scale(1); opacity: 0; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+@keyframes beacon-ping {
+  0% { opacity: 1; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(4); }
+}
+
+.animate-tactical-pulse {
+  animation: tactical-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-alert-pulse {
+  animation: alert-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-beacon {
+  animation: beacon-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
